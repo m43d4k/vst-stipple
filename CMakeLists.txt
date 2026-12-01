@@ -21,6 +21,8 @@ target_include_directories(StippleEngine PUBLIC Source)
 target_compile_features(StippleEngine PUBLIC cxx_std_17)
 set_target_properties(StippleEngine PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
+juce_add_binary_data(StippleAssets SOURCES Assets/footer-logo.svg)
+
 juce_add_plugin(Stipple
     COMPANY_NAME m43d4k
     BUNDLE_ID io.github.m43d4k.stipple
@@ -37,7 +39,7 @@ target_compile_definitions(Stipple PUBLIC
     JUCE_WEB_BROWSER=0
     JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(Stipple
-    PRIVATE StippleEngine juce::juce_audio_processors
+    PRIVATE StippleEngine StippleAssets juce::juce_audio_processors
     PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
 
 set(stipple_vst3_bundle "$<TARGET_GENEX_EVAL:Stipple_VST3,$<TARGET_PROPERTY:Stipple_VST3,JUCE_PLUGIN_ARTEFACT_FILE>>")

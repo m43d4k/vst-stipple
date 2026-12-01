@@ -17,6 +17,14 @@ private:
     using Attachment = juce::AudioProcessorValueTreeState;
     using Bounds = juce::Rectangle<int>;
 
+    struct EditorLookAndFeel final : juce::LookAndFeel_V4
+    {
+        void drawRotarySlider(juce::Graphics& graphics, int x, int y, int width, int height,
+                              float position, float startAngle, float endAngle, juce::Slider& slider) override;
+        void drawToggleButton(juce::Graphics& graphics, juce::ToggleButton& button,
+                              bool highlighted, bool pressed) override;
+    };
+
     struct Knob
     {
         juce::Slider slider;
@@ -31,17 +39,20 @@ private:
                    std::initializer_list<const char*> items);
     void timerCallback() override;
 
-    juce::LookAndFeel_V4 theme;
+    EditorLookAndFeel theme;
     PluginProcessor& owner;
     std::array<Bounds, 5> panels;
+    Bounds footerLogoBounds;
+    Bounds soundLabelBounds;
+    std::unique_ptr<juce::Drawable> footerLogo;
     std::array<std::unique_ptr<Knob>, parameterCount> knobs;
     juce::ComboBox mode;
-    juce::ComboBox pitchEnvelope;
+    juce::ToggleButton pitchEnvelope;
     juce::Label modeCaption;
     juce::Label envelopeCaption;
     juce::Label overflowNotice;
     std::unique_ptr<Attachment::ComboBoxAttachment> modeAttachment;
-    std::unique_ptr<Attachment::ComboBoxAttachment> envelopeAttachment;
+    std::unique_ptr<Attachment::ButtonAttachment> envelopeAttachment;
     bool displayingGate = false;
 };
 }
