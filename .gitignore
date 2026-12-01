@@ -1,0 +1,11 @@
+# Build output
+/build/
+*.vst3
+
+# Python
+/.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
